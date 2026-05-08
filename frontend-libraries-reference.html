@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend & Animation Libraries — Full Reference</title>
+    <style>
+         :root {
+            --bg: #0d0f12;
+            --surface: #161a1f;
+            --card: #1c2128;
+            --border: #2a3140;
+            --accent: #4f8ef7;
+            --accent2: #7c5cfc;
+            --accent3: #1db88e;
+            --accent4: #f5a623;
+            --accent5: #e95555;
+            --text: #e8ecf1;
+            --muted: #7b8796;
+            --tag-bg: #1e2a3a;
+            --font: 'Segoe UI', system-ui, sans-serif;
+            --mono: 'Cascadia Code', 'Fira Code', monospace;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        /* TOP HEADER */
+        
+        .hero {
+            background: linear-gradient(135deg, #0d0f12 0%, #111827 50%, #0d0f12 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 40px 32px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 200px;
+            background: radial-gradient(ellipse, rgba(79, 142, 247, 0.12) 0%, transparent 70%);
+        }
+        
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(90deg, #4f8ef7, #7c5cfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 13px;
+        }
+        
+        .stat strong {
+            color: var(--accent);
+        }
+        /* NAVIGATION TABS */
+        
+        .nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 32px;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+        }
+        
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: var(--font);
+            font-size: 13px;
+            padding: 14px 18px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        
+        .nav-btn:hover {
+            color: var(--text);
+        }
+        
+        .nav-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        /* LAYOUT */
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        /* SEARCH */
+        
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 13px;
+            padding: 9px 14px;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .search-input:focus {
+            border-color: var(--accent);
+        }
+        
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: var(--font);
+            font-size: 12px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.on {
+            background: var(--tag-bg);
+            color: var(--text);
+            border-color: var(--accent);
+        }
+        /* SECTION HEADING */
+        
+        .sec-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sec-title .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .sec-sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+        /* CATEGORY GROUP */
+        
+        .cat-group {
+            margin-bottom: 40px;
+        }
+        
+        .cat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--muted);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cat-label span {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1px 7px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        /* LIBRARY GRID */
+        
+        .lib-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 14px;
+        }
+        /* LIBRARY CARD */
+        
+        .lib-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            transition: border-color 0.2s, transform 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lib-card:hover {
+            border-color: #3a4558;
+            transform: translateY(-1px);
+        }
+        
+        .lib-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .lib-card.c-blue::before {
+            background: var(--accent);
+        }
+        
+        .lib-card.c-purple::before {
+            background: var(--accent2);
+        }
+        
+        .lib-card.c-green::before {
+            background: var(--accent3);
+        }
+        
+        .lib-card.c-amber::before {
+            background: var(--accent4);
+        }
+        
+        .lib-card.c-red::before {
+            background: var(--accent5);
+        }
+        
+        .lib-card.c-pink::before {
+            background: #e870c0;
+        }
+        
+        .lib-card.c-teal::before {
+            background: #22d3ee;
+        }
+        
+        .lib-card.c-gray::before {
+            background: #6b7280;
+        }
+        
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+        
+        .card-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .card-ver {
+            font-size: 11px;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2px 7px;
+            white-space: nowrap;
+            font-family: var(--mono);
+        }
+        
+        .card-desc {
+            font-size: 13px;
+            color: #9aabb8;
+            margin-bottom: 11px;
+            line-height: 1.5;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 11px;
+        }
+        
+        .tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            background: var(--tag-bg);
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+        
+        .tag.hot {
+            background: rgba(249, 115, 22, 0.12);
+            color: #fb923c;
+            border-color: rgba(249, 115, 22, 0.25);
+        }
+        
+        .tag.new {
+            background: rgba(34, 197, 94, 0.1);
+            color: #4ade80;
+            border-color: rgba(34, 197, 94, 0.2);
+        }
+        
+        .tag.jquery {
+            background: rgba(79, 142, 247, 0.1);
+            color: #7db4fc;
+            border-color: rgba(79, 142, 247, 0.2);
+        }
+        
+        .tag.vanilla {
+            background: rgba(124, 92, 252, 0.1);
+            color: #a78bfa;
+            border-color: rgba(124, 92, 252, 0.2);
+        }
+        
+        .tag.css {
+            background: rgba(29, 184, 142, 0.1);
+            color: #34d399;
+            border-color: rgba(29, 184, 142, 0.2);
+        }
+        
+        .tag.legacy {
+            background: rgba(107, 114, 128, 0.12);
+            color: #9ca3af;
+            border-color: rgba(107, 114, 128, 0.2);
+        }
+        
+        .card-links {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .card-link {
+            font-size: 12px;
+            color: var(--accent);
+            text-decoration: none;
+            background: rgba(79, 142, 247, 0.08);
+            border: 1px solid rgba(79, 142, 247, 0.2);
+            padding: 4px 10px;
+            border-radius: 5px;
+            transition: all 0.15s;
+        }
+        
+        .card-link:hover {
+            background: rgba(79, 142, 247, 0.18);
+        }
+        
+        .card-link.cdn {
+            color: var(--accent3);
+            background: rgba(29, 184, 142, 0.08);
+            border-color: rgba(29, 184, 142, 0.2);
+        }
+        
+        .card-link.cdn:hover {
+            background: rgba(29, 184, 142, 0.18);
+        }
+        /* CDN SNIPPET */
+        
+        .cdn-snip {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 9px 12px;
+            margin-top: 9px;
+            font-family: var(--mono);
+            font-size: 11px;
+            color: #7ec8e3;
+            word-break: break-all;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        .cdn-snip .copy-btn {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font);
+            transition: all 0.15s;
+        }
+        
+        .cdn-snip .copy-btn:hover {
+            color: var(--text);
+            border-color: var(--accent);
+        }
+        /* BIG TABLE (for full list section) */
+        
+        .full-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        .full-table thead th {
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            position: sticky;
+            top: 0;
+        }
+        
+        .full-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+        
+        .full-table tbody tr:hover {
+            background: var(--surface);
+        }
+        
+        .full-table tbody td {
+            padding: 10px 14px;
+            vertical-align: top;
+        }
+        
+        .full-table .tname {
+            color: var(--text);
+            font-weight: 600;
+        }
+        
+        .full-table .tcat {
+            color: var(--muted);
+            font-size: 11px;
+        }
+        
+        .full-table .tlink {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .full-table .tlink:hover {
+            text-decoration: underline;
+        }
+        
+        .full-table .tver {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--muted);
+        }
+        /* COMPARISON TABLE */
+        
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+        
+        .comp-table th {
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+        }
+        
+        .comp-table td {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            vertical-align: top;
+        }
+        
+        .comp-table tr:nth-child(even) td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .yes {
+            color: #4ade80;
+            font-weight: 600;
+        }
+        
+        .no {
+            color: #f87171;
+        }
+        
+        .part {
+            color: #fbbf24;
+        }
+        /* USE CASE GUIDE */
+        
+        .usecase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .usecase-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+        }
+        
+        .usecase-card h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .usecase-card ul {
+            list-style: none;
+        }
+        
+        .usecase-card li {
+            font-size: 13px;
+            color: var(--muted);
+            padding: 3px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+        
+        .usecase-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 11px;
+        }
+        /* CDN QUICKSTART */
+        
+        .quickstart {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .quickstart h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: var(--text);
+        }
+        
+        .qs-block {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: #9ecbff;
+            line-height: 1.8;
+            position: relative;
+        }
+        
+        .qs-comment {
+            color: #6a9955;
+        }
+        
+        .qs-tag {
+            color: #569cd6;
+        }
+        
+        .qs-attr {
+            color: #9cdcfe;
+        }
+        
+        .qs-val {
+            color: #ce9178;
+        }
+        /* LEGEND */
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+        }
+        /* NOTICE */
+        
+        .notice {
+            background: rgba(79, 142, 247, 0.08);
+            border: 1px solid rgba(79, 142, 247, 0.2);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #93c5fd;
+            margin-bottom: 24px;
+        }
+        /* SCROLLBAR */
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #2a3140;
+            border-radius: 3px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: #3a4558;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px;
+            }
+            .hero {
+                padding: 24px 16px 20px;
+            }
+            .nav {
+                padding: 0 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Frontend & Animation <span>Libraries Reference</span></h1>
+        <p>Complete guide — JS animation, CSS, jQuery plugins, UI frameworks, utilities. Vanilla JS & jQuery focused. CDN links included.</p>
+        <div class="hero-stats">
+            <div class="stat"><strong>70+</strong> Libraries</div>
+            <div class="stat"><strong>8</strong> Categories</div>
+            <div class="stat"><strong>CDN</strong> Links Included</div>
+            <div class="stat"><strong>jQuery</strong> & Vanilla JS</div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- NAV -->
+        <div class="nav">
+            <button class="nav-btn active" onclick="show('animation')">🎬 JS Animation</button>
+            <button class="nav-btn" onclick="show('css')">🎨 CSS Libraries</button>
+            <button class="nav-btn" onclick="show('jquery')">⚡ jQuery Plugins</button>
+            <button class="nav-btn" onclick="show('ui')">🧩 UI / Components</button>
+            <button class="nav-btn" onclick="show('utility')">🛠 Utilities</button>
+            <button class="nav-btn" onclick="show('charts')">📊 Charts & Data</button>
+            <button class="nav-btn" onclick="show('fulllist')">📋 Full Table</button>
+            <button class="nav-btn" onclick="show('guide')">🗺 Use-Case Guide</button>
+        </div>
+
+
+        <!-- ===================== ANIMATION SECTION ===================== -->
+        <div id="animation" class="section active">
+            <div class="sec-title"><span class="dot" style="background:var(--accent)"></span>JS Animation Libraries</div>
+            <div class="sec-sub">All work with vanilla JS + easy jQuery integration. No React/Vue/Angular required.</div>
+
+            <div class="notice">💡 All libraries below work with plain HTML + JS. jQuery ones just need <code>&lt;script src="jquery.min.js"&gt;&lt;/script&gt;</code> first.</div>
+
+            <!-- GSAP & MAJOR ENGINES -->
+            <div class="cat-group">
+                <div class="cat-label">🔥 Top Animation Engines <span>Must Know</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">GSAP 3</span><span class="card-ver">v3.12</span></div>
+                        <div class="card-desc">The gold standard for JS animation. Animate anything — DOM, SVG, canvas, WebGL. Extremely fast, battle-tested, huge ecosystem. Free for most use cases.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 Most Popular</span><span class="tag vanilla">Vanilla JS</span><span class="tag jquery">jQuery OK</span></div>
+                        <div class="card-links">
+                            <a class="card-link" href="https://gsap.com" target="_blank">Website</a>
+                            <a class="card-link" href="https://gsap.com/docs/" target="_blank">Docs</a>
+                            <a class="card-link cdn" href="#" onclick="return false">CDN ↓</a>
+                        </div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Anime.js</span><span class="card-ver">v3.2.2</span></div>
+                        <div class="card-desc">Lightweight but powerful. CSS properties, SVG, DOM attrs, JS objects. Beautiful API. Great for timeline sequences and staggered animations.</div>
+                        <div class="card-tags"><span class="tag hot">Popular</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links">
+                            <a class="card-link" href="https://animejs.com" target="_blank">Website</a>
+                            <a class="card-link" href="https://animejs.com/documentation/" target="_blank">Docs</a>
+                        </div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">Motion One</span><span class="card-ver">v10.x</span></div>
+                        <div class="card-desc">Web Animations API wrapper. Tiny (2.5kb), hardware accelerated. Modern successor to older libraries. Very clean API.</div>
+                        <div class="card-tags"><span class="tag new">Modern</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links">
+                            <a class="card-link" href="https://motion.dev" target="_blank">Website</a>
+                            <a class="card-link" href="https://motion.dev/docs" target="_blank">Docs</a>
+                        </div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/motion@10/dist/motion.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">Velocity.js</span><span class="card-ver">v2.0</span></div>
+                        <div class="card-desc">jQuery-compatible animation engine. Faster than jQuery $.animate(). Drop-in replacement — same syntax, much better performance.</div>
+                        <div class="card-tags"><span class="tag jquery">jQuery Plugin</span><span class="tag vanilla">Vanilla OK</span></div>
+                        <div class="card-links">
+                            <a class="card-link" href="http://velocityjs.org" target="_blank">Website</a>
+                            <a class="card-link" href="http://velocityjs.org/#docs" target="_blank">Docs</a>
+                        </div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/velocity/2.0.7/velocity.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SCROLL ANIMATION -->
+            <div class="cat-group">
+                <div class="cat-label">📜 Scroll-Based Animation <span>7 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">AOS</span><span class="card-ver">v2.3.4</span></div>
+                        <div class="card-desc">Animate On Scroll. Add <code>data-aos="fade-up"</code> to any element — done. Zero JS coding required. Easiest scroll animation library ever.</div>
+                        <div class="card-tags"><span class="tag hot">Easiest</span><span class="tag vanilla">Vanilla JS</span><span class="tag jquery">jQuery OK</span></div>
+                        <div class="card-links"><a class="card-link" href="https://michalsnik.github.io/aos/" target="_blank">Demo</a><a class="card-link" href="https://github.com/michalsnik/aos" target="_blank">GitHub</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">ScrollReveal</span><span class="card-ver">v4.0</span></div>
+                        <div class="card-desc">Reveal elements as they scroll into view. Super clean JS API. Lightweight ~3kb. Works on any element.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://scrollrevealjs.org" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://unpkg.com/scrollreveal"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">WOW.js</span><span class="card-ver">v1.3.0</span></div>
+                        <div class="card-desc">Reveal CSS animations when you scroll. Works with Animate.css. jQuery-compatible. Very simple setup — add class + init.</div>
+                        <div class="card-tags"><span class="tag jquery">jQuery OK</span><span class="tag css">Works w/ Animate.css</span></div>
+                        <div class="card-links"><a class="card-link" href="https://wowjs.uk" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">GSAP ScrollTrigger</span><span class="card-ver">Plugin</span></div>
+                        <div class="card-desc">GSAP plugin for scroll-driven animations. Pin elements, scrub, snap to sections. Most powerful scroll animation tool available.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 Pro Level</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://gsap.com/docs/v3/Plugins/ScrollTrigger/" target="_blank">Docs</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-teal">
+                        <div class="card-top"><span class="card-name">Rellax.js</span><span class="card-ver">v1.12</span></div>
+                        <div class="card-desc">Lightweight parallax scrolling library. Add <code>class="rellax"</code> and <code>data-rellax-speed</code>. No dependencies.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://dixonandmoe.com/rellax/" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/rellax/1.12.1/rellax.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-pink">
+                        <div class="card-top"><span class="card-name">Sal.js</span><span class="card-ver">v0.8.5</span></div>
+                        <div class="card-desc">Performance-focused scroll animation library using IntersectionObserver. 2.8kb. No dependencies. Like AOS but lighter.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span><span class="tag new">Lightweight</span></div>
+                        <div class="card-links"><a class="card-link" href="https://mciastek.github.io/sal/" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/sal.js@0.8.5/dist/sal.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- HOVER / MICRO -->
+            <div class="cat-group">
+                <div class="cat-label">✨ Hover & Micro-Animations <span>5 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Hover.css</span><span class="card-ver">v2.3.2</span></div>
+                        <div class="card-desc">75+ CSS hover effects — 2D transforms, shadows, speech bubbles, icons. Just add a class. Pure CSS, works everywhere.</div>
+                        <div class="card-tags"><span class="tag css">Pure CSS</span><span class="tag hot">Classic</span></div>
+                        <div class="card-links"><a class="card-link" href="https://ianlunn.github.io/Hover/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.2/css/hover-min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Tilt.js</span><span class="card-ver">v1.2.1</span></div>
+                        <div class="card-desc">3D tilt effect on hover. Add <code>data-tilt</code> to any element. jQuery version or vanilla available. Great for cards.</div>
+                        <div class="card-tags"><span class="tag jquery">jQuery Plugin</span><span class="tag vanilla">Vanilla OK</span></div>
+                        <div class="card-links"><a class="card-link" href="https://gijsroge.github.io/tilt.js/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/tilt.js/1.2.1/tilt.jquery.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">Magic Animations</span><span class="card-ver">v1.0</span></div>
+                        <div class="card-desc">CSS3 animation pack with magical effects — puff, vanish, twister, swap, etc. Add class, done. Works great with jQuery addClass.</div>
+                        <div class="card-tags"><span class="tag css">Pure CSS</span><span class="tag jquery">jQuery OK</span></div>
+                        <div class="card-links"><a class="card-link" href="https://www.minimamente.com/project/magic/" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdn.jsdelivr.net/npm/magic.css/dist/magic.min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">Micron.js</span><span class="card-ver">v0.6</span></div>
+                        <div class="card-desc">Micro-interaction library. Add <code>data-micron="bounce"</code> to elements. 1.6kb. Touch device support. No jQuery needed.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span><span class="tag new">Tiny</span></div>
+                        <div class="card-links"><a class="card-link" href="https://webkul.github.io/micron/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://unpkg.com/webkul-micron"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TEXT ANIMATION -->
+            <div class="cat-group">
+                <div class="cat-label">🔤 Text Animations <span>6 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Typed.js</span><span class="card-ver">v2.1.0</span></div>
+                        <div class="card-desc">Typewriter effect. Type and delete strings with any speed. Loops, backspace speed, custom callbacks. Works with jQuery or vanilla.</div>
+                        <div class="card-tags"><span class="tag hot">Classic</span><span class="tag jquery">jQuery Plugin</span></div>
+                        <div class="card-links"><a class="card-link" href="https://mattboldt.com/demos/typed-js/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Splitting.js</span><span class="card-ver">v1.0</span></div>
+                        <div class="card-desc">Split text into characters/words/lines and animate each individually. Pairs beautifully with GSAP or CSS animations.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span><span class="tag new">Advanced</span></div>
+                        <div class="card-links"><a class="card-link" href="https://splitting.js.org" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://unpkg.com/splitting/dist/splitting.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">CountUp.js</span><span class="card-ver">v2.8</span></div>
+                        <div class="card-desc">Animate numbers counting up. Great for stats, dashboards. Supports decimals, prefix/suffix, easing.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://inorganik.github.io/countUp.js/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://unpkg.com/countup.js@2.8.0/dist/countUp.umd.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-red">
+                        <div class="card-top"><span class="card-name">Glitch.css</span><span class="card-ver">v1.0</span></div>
+                        <div class="card-desc">Pure CSS glitch text effect. Add class and custom properties. Zero JS. Great for cyberpunk / tech aesthetics.</div>
+                        <div class="card-tags"><span class="tag css">Pure CSS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://github.com/mojotech/jeet/blob/master/scss/site/glitch.scss" target="_blank">GitHub</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button><span style="color:#6a9955">/* Pure CSS — copy from GitHub */</span></div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">Textillate.js</span><span class="card-ver">v0.4.0</span></div>
+                        <div class="card-desc">CSS3 text animations. Uses Animate.css + jQuery. Animate individual letters with 60+ effects. In-Out animations supported.</div>
+                        <div class="card-tags"><span class="tag jquery">Requires jQuery</span><span class="tag legacy">Classic</span></div>
+                        <div class="card-links"><a class="card-link" href="http://textillate.js.org" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/textillate@0.4.0/jquery.textillate.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PARTICLES / CANVAS -->
+            <div class="cat-group">
+                <div class="cat-label">🌟 Particles, Canvas & Visual Effects <span>5 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">tsParticles</span><span class="card-ver">v2.x</span></div>
+                        <div class="card-desc">Modern particles background. Successor to particles.js. Tons of shapes, mouse interaction, connections. JSON config. No dependencies.</div>
+                        <div class="card-tags"><span class="tag hot">Popular</span><span class="tag vanilla">Vanilla JS</span><span class="tag new">Modern</span></div>
+                        <div class="card-links"><a class="card-link" href="https://particles.js.org" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Particles.js</span><span class="card-ver">v2.0.0</span></div>
+                        <div class="card-desc">Original particle network background library. Configure particles count, color, movement, links. Classic choice for hero sections.</div>
+                        <div class="card-tags"><span class="tag legacy">Classic (2015)</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://vincentgarreau.com/particles.js/" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-teal">
+                        <div class="card-top"><span class="card-name">Canvas Confetti</span><span class="card-ver">v1.9</span></div>
+                        <div class="card-desc">Launch confetti from any element. Party popper, fireworks, snow effects. 0 dependencies. Super fun for celebrations.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span><span class="tag new">Fun</span></div>
+                        <div class="card-links"><a class="card-link" href="https://catdad.github.io/canvas-confetti/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">Three.js</span><span class="card-ver">r165</span></div>
+                        <div class="card-desc">3D animations in the browser. WebGL made accessible. Geometries, materials, lights, shaders. For advanced 3D backgrounds and effects.</div>
+                        <div class="card-tags"><span class="tag hot">Industry Standard</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://threejs.org" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- LOADING ANIMATIONS -->
+            <div class="cat-group">
+                <div class="cat-label">⌛ Loaders & Progress <span>4 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">NProgress</span><span class="card-ver">v0.2.0</span></div>
+                        <div class="card-desc">Slim progress bar at top of page like YouTube/GitHub. NProgress.start() / .done() — that's it. Works with jQuery.</div>
+                        <div class="card-tags"><span class="tag jquery">jQuery OK</span><span class="tag hot">Classic</span></div>
+                        <div class="card-links"><a class="card-link" href="https://ricostacruz.com/nprogress/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Progressbar.js</span><span class="card-ver">v1.1.0</span></div>
+                        <div class="card-desc">SVG progress bars — line, circle, semicircle. Fully animatable with easing. Responsive and customizable.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://kimmobrunfeldt.github.io/progressbar.js/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/progressbar.js/1.1.0/progressbar.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- END ANIMATION SECTION -->
+
+        <!-- ===================== CSS SECTION ===================== -->
+        <div id="css" class="section">
+            <div class="sec-title"><span class="dot" style="background:var(--accent3)"></span>CSS Libraries & Frameworks</div>
+            <div class="sec-sub">Styling, animations, components — old school to modern.</div>
+
+            <div class="cat-group">
+                <div class="cat-label">🏛 CSS Frameworks (Full)<span>6 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Bootstrap 5</span><span class="card-ver">v5.3.3</span></div>
+                        <div class="card-desc">World's most popular CSS framework. Grid, components, utilities. V5 dropped jQuery dependency. Still works great with jQuery too.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 #1 Framework</span><span class="tag jquery">jQuery Compatible</span></div>
+                        <div class="card-links"><a class="card-link" href="https://getbootstrap.com" target="_blank">Website</a><a class="card-link" href="https://getbootstrap.com/docs/" target="_blank">Docs</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">href</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"</span>                            <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Tailwind CSS</span><span class="card-ver">v3.4 / v4</span></div>
+                        <div class="card-desc">Utility-first CSS. Apply styles with class names. Huge community. CDN Play version works instantly in HTML without build tools.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 Modern Standard</span><span class="tag new">v4 Beta</span></div>
+                        <div class="card-links"><a class="card-link" href="https://tailwindcss.com" target="_blank">Website</a><a class="card-link" href="https://tailwindcss.com/docs" target="_blank">Docs</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button><span style="color:#6a9955">&lt;!-- CDN Play (no build needed) --&gt;</span><br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=
+                            <span
+                                style="color:#ce9178">"https://cdn.tailwindcss.com"</span>&gt;&lt;/<span style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">Bulma</span><span class="card-ver">v1.0.2</span></div>
+                        <div class="card-desc">Modern CSS framework based on Flexbox. Pure CSS — zero JavaScript. Clean, readable class names. Great alternative to Bootstrap.</div>
+                        <div class="card-tags"><span class="tag css">Pure CSS</span><span class="tag vanilla">No JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://bulma.io" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/bulma/1.0.2/css/bulma.min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">Foundation</span><span class="card-ver">v6.7.5</span></div>
+                        <div class="card-desc">Professional-grade framework by ZURB. Enterprise quality. XY grid, responsive nav, accessibility built-in. More powerful than Bootstrap.</div>
+                        <div class="card-tags"><span class="tag legacy">Enterprise</span><span class="tag jquery">Requires jQuery</span></div>
+                        <div class="card-links"><a class="card-link" href="https://get.foundation" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/foundation/6.7.5/css/foundation.min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-teal">
+                        <div class="card-top"><span class="card-name">UIkit</span><span class="card-ver">v3.21</span></div>
+                        <div class="card-desc">Lightweight yet comprehensive framework. Includes its own animation system, built-in scroll effects, modals, sliders. Full package.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://getuikit.com" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdn.jsdelivr.net/npm/uikit@3.21.6/dist/css/uikit.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/uikit@3.21.6/dist/js/uikit.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-red">
+                        <div class="card-top"><span class="card-name">Materialize CSS</span><span class="card-ver">v1.0.0</span></div>
+                        <div class="card-desc">Material Design implementation in CSS + jQuery. Cards, ripples, modals, animations all built-in. Easy jQuery usage.</div>
+                        <div class="card-tags"><span class="tag jquery">jQuery Based</span><span class="tag legacy">Material Design</span></div>
+                        <div class="card-links"><a class="card-link" href="https://materializecss.com" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="cat-group">
+                <div class="cat-label">🎬 CSS Animation Libraries <span>5 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Animate.css</span><span class="card-ver">v4.1.1</span></div>
+                        <div class="card-desc">The OG CSS animation library. 80+ ready-made animations — bounceIn, fadeOut, flipInX, etc. Just add class. Works perfectly with jQuery addClass/removeClass.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 Most Used</span><span class="tag css">Pure CSS</span><span class="tag jquery">jQuery addClass</span></div>
+                        <div class="card-links"><a class="card-link" href="https://animate.style" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">CSShake</span><span class="card-ver">v1.7.0</span></div>
+                        <div class="card-desc">Pure CSS shake animations. Different shake types — hard, slow, little, crazy, rotate, horizontal. Great for attention and errors.</div>
+                        <div class="card-tags"><span class="tag css">Pure CSS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://elrumordelaluz.github.io/csshake/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/csshake/1.7.0/csshake.min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-teal">
+                        <div class="card-top"><span class="card-name">Hamburgers</span><span class="card-ver">v1.2.1</span></div>
+                        <div class="card-desc">CSS-animated hamburger menu icons. 13 different transition types. Add class, toggle class. Perfect for mobile menus with jQuery.</div>
+                        <div class="card-tags"><span class="tag css">Pure CSS</span><span class="tag jquery">jQuery Toggle</span></div>
+                        <div class="card-links"><a class="card-link" href="https://jonsuh.com/hamburgers/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/hamburgers/1.2.1/hamburgers.min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-pink">
+                        <div class="card-top"><span class="card-name">Loaders.css</span><span class="card-ver">v0.1.2</span></div>
+                        <div class="card-desc">Collection of loading spinners animated with CSS. Ball pulse, clip rotate, cube transition, pacman. Pure CSS, zero JS needed.</div>
+                        <div class="card-tags"><span class="tag css">Pure CSS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://connoratherton.com/loaders" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/loaders.css/0.1.2/loaders.min.css"</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- END CSS SECTION -->
+
+        <!-- ===================== JQUERY SECTION ===================== -->
+        <div id="jquery" class="section">
+            <div class="sec-title"><span class="dot" style="background:var(--accent4)"></span>jQuery Plugins & Libraries</div>
+            <div class="sec-sub">All plugins below require jQuery. Always load jQuery first.</div>
+
+            <div class="quickstart">
+                <h4>⚡ Always load jQuery first</h4>
+                <div class="qs-block"><span class="qs-comment">&lt;!-- Step 1: jQuery (required for all plugins below) --&gt;</span><br>&lt;<span class="qs-tag">script</span> <span class="qs-attr">src</span>=<span class="qs-val">"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"</span>&gt;&lt;/
+                    <span
+                        class="qs-tag">script</span>&gt;<br><br><span class="qs-comment">&lt;!-- Step 2: Your jQuery plugins here --&gt;</span></div>
+            </div>
+
+            <div class="cat-group">
+                <div class="cat-label">🎠 Sliders & Carousels <span>4 Plugins</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Slick Carousel</span><span class="card-ver">v1.8.1</span></div>
+                        <div class="card-desc">The most popular jQuery slider. Responsive, infinite loop, autoplay, dots, arrows, lazy load. Hundreds of config options.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 #1 Slider</span><span class="tag jquery">Requires jQuery</span></div>
+                        <div class="card-links"><a class="card-link" href="https://kenwheeler.github.io/slick/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Owl Carousel 2</span><span class="card-ver">v2.3.4</span></div>
+                        <div class="card-desc">Touch-enabled jQuery plugin. Responsive breakpoints, video support, animated CSS3. Great for image and content carousels.</div>
+                        <div class="card-tags"><span class="tag jquery">Requires jQuery</span><span class="tag hot">Popular</span></div>
+                        <div class="card-links"><a class="card-link" href="https://owlcarousel2.github.io/OwlCarousel2/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-teal">
+                        <div class="card-top"><span class="card-name">Swiper.js</span><span class="card-ver">v11.x</span></div>
+                        <div class="card-desc">Modern mobile-first slider. Hardware-accelerated transitions, parallax, fade, cube, flip effects. Most advanced free slider. No jQuery needed but works fine with it.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 Modern Best</span><span class="tag vanilla">No jQuery Needed</span></div>
+                        <div class="card-links"><a class="card-link" href="https://swiperjs.com" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="cat-group">
+                <div class="cat-label">🗂 Lightbox & Gallery <span>3 Plugins</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Fancybox 4</span><span class="card-ver">v4.0</span></div>
+                        <div class="card-desc">Best lightbox/gallery plugin. Images, videos, iframes, AJAX, inline content. Swipe gestures, zoom, slideshow. Free for personal use.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 Best Lightbox</span><span class="tag jquery">Requires jQuery</span></div>
+                        <div class="card-links"><a class="card-link" href="https://fancyapps.com/fancybox/" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Magnific Popup</span><span class="card-ver">v1.1.0</span></div>
+                        <div class="card-desc">Fast, light, mobile-friendly lightbox. Responsive popups, gallery, AJAX dialogs. Very clean implementation.</div>
+                        <div class="card-tags"><span class="tag jquery">Requires jQuery</span></div>
+                        <div class="card-links"><a class="card-link" href="https://dimsemenov.com/plugins/magnific-popup/" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="cat-group">
+                <div class="cat-label">📋 Forms & UI Enhancements <span>5 Plugins</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Select2</span><span class="card-ver">v4.1.0</span></div>
+                        <div class="card-desc">Replace select boxes with searchable, taggable, AJAX-powered dropdowns. Standard tool for every project with forms.</div>
+                        <div class="card-tags"><span class="tag hot">Must Have</span><span class="tag jquery">Requires jQuery</span></div>
+                        <div class="card-links"><a class="card-link" href="https://select2.org" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0/css/select2.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0/js/select2.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Datepicker (jQuery UI)</span><span class="card-ver">v1.13.2</span></div>
+                        <div class="card-desc">Classic jQuery UI datepicker. Calendar popup, date ranges, theming. Works on any input field with one line of JS.</div>
+                        <div class="card-tags"><span class="tag jquery">Requires jQuery</span><span class="tag legacy">Classic</span></div>
+                        <div class="card-links"><a class="card-link" href="https://jqueryui.com/datepicker/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">SweetAlert2</span><span class="card-ver">v11.x</span></div>
+                        <div class="card-desc">Beautiful replacement for JavaScript's alert/confirm/prompt. Fully customizable, animated, accessible. Works with or without jQuery.</div>
+                        <div class="card-tags"><span class="tag hot">Popular</span><span class="tag vanilla">No jQuery Needed</span></div>
+                        <div class="card-links"><a class="card-link" href="https://sweetalert2.github.io" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/sweetalert2@11"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">Toastr.js</span><span class="card-ver">v2.1.4</span></div>
+                        <div class="card-desc">jQuery notification/toast plugin. Success, info, warning, error toasts. Custom position, timeout, progress bar. One-liner to show.</div>
+                        <div class="card-tags"><span class="tag jquery">Requires jQuery</span></div>
+                        <div class="card-links"><a class="card-link" href="https://codeseven.github.io/toastr/demo.html" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== UI SECTION ===================== -->
+        <div id="ui" class="section">
+            <div class="sec-title"><span class="dot" style="background:var(--accent2)"></span>UI Component Libraries</div>
+            <div class="sec-sub">Ready-made UI components — no framework needed.</div>
+
+            <div class="cat-group">
+                <div class="cat-label">🧩 Component Libraries <span>6 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Bootstrap Icons</span><span class="card-ver">v1.11.3</span></div>
+                        <div class="card-desc">2000+ free SVG icons from Bootstrap team. Use as img, inline SVG, or CSS background. Scales perfectly at any size.</div>
+                        <div class="card-tags"><span class="tag css">CSS/SVG</span></div>
+                        <div class="card-links"><a class="card-link" href="https://icons.getbootstrap.com" target="_blank">Browse</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Font Awesome</span><span class="card-ver">v6.5.2</span></div>
+                        <div class="card-desc">The most popular icon library. 2000+ free icons. Use as <code>&lt;i class="fas fa-heart"&gt;</code>. Industry standard for web projects.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 #1 Icons</span></div>
+                        <div class="card-links"><a class="card-link" href="https://fontawesome.com/icons" target="_blank">Browse</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-teal">
+                        <div class="card-top"><span class="card-name">Tippy.js</span><span class="card-ver">v6.3</span></div>
+                        <div class="card-desc">Highly customizable tooltip/popover library. Smooth animations, themes, placement. No jQuery needed. 18 animation types.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://atomiks.github.io/tippyjs/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://unpkg.com/@popperjs/core@2"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://unpkg.com/tippy.js@6"</span>&gt;&lt;/<span style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">Sortable.js</span><span class="card-ver">v1.15.2</span></div>
+                        <div class="card-desc">Drag and drop sortable lists. Works on touch devices. jQuery plugin interface available. Smooth animations built in.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span><span class="tag jquery">jQuery OK</span></div>
+                        <div class="card-links"><a class="card-link" href="https://sortablejs.github.io/Sortable/" target="_blank">Demo</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">DataTables</span><span class="card-ver">v2.0.7</span></div>
+                        <div class="card-desc">Add sorting, searching, pagination to HTML tables with one line of jQuery. Standard tool for data tables. Huge extension ecosystem.</div>
+                        <div class="card-tags"><span class="tag jquery">Requires jQuery</span><span class="tag hot">Must Have</span></div>
+                        <div class="card-links"><a class="card-link" href="https://datatables.net" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">link</span> <span style="color:#9cdcfe">rel</span>=<span style="color:#ce9178">"stylesheet"</span> <span style="color:#9cdcfe">href</span>=
+                            <span
+                                style="color:#ce9178">"https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.min.css"</span>&gt;<br>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.datatables.net/2.0.7/js/dataTables.min.js"</span>&gt;&lt;/
+                                <span
+                                    style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== UTILITY SECTION ===================== -->
+        <div id="utility" class="section">
+            <div class="sec-title"><span class="dot" style="background:var(--accent3)"></span>Utility & Helper Libraries</div>
+            <div class="sec-sub">JS utilities that make development easier.</div>
+
+            <div class="cat-group">
+                <div class="cat-label">🛠 Core JS Utilities <span>7 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">jQuery</span><span class="card-ver">v3.7.1</span></div>
+                        <div class="card-desc">The classic JS library. DOM manipulation, AJAX, events, effects. Powers ~77% of all websites. Backbone of thousands of plugins.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 Classic Standard</span></div>
+                        <div class="card-links"><a class="card-link" href="https://jquery.com" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">Lodash</span><span class="card-ver">v4.17.21</span></div>
+                        <div class="card-desc">Utility functions for arrays, objects, strings, numbers. debounce, throttle, deep clone, flatten, groupBy. Industry standard.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span><span class="tag hot">Must Know</span></div>
+                        <div class="card-links"><a class="card-link" href="https://lodash.com/docs" target="_blank">Docs</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">Day.js</span><span class="card-ver">v1.11.10</span></div>
+                        <div class="card-desc">2kb date/time library. Moment.js-compatible API but tiny. Parse, validate, format dates. 80+ plugins available.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span><span class="tag new">Modern</span></div>
+                        <div class="card-links"><a class="card-link" href="https://day.js.org" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">Axios</span><span class="card-ver">v1.7.2</span></div>
+                        <div class="card-desc">Promise-based HTTP client. Better than fetch, better than jQuery AJAX. Interceptors, timeout, cancel requests, automatic JSON.</div>
+                        <div class="card-tags"><span class="tag vanilla">Vanilla JS</span><span class="tag hot">Standard</span></div>
+                        <div class="card-links"><a class="card-link" href="https://axios-http.com" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.2/axios.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== CHARTS SECTION ===================== -->
+        <div id="charts" class="section">
+            <div class="sec-title"><span class="dot" style="background:var(--accent5)"></span>Charts & Data Visualization</div>
+            <div class="sec-sub">All work with vanilla JS. Most have jQuery integration.</div>
+
+            <div class="cat-group">
+                <div class="cat-label">📊 Charting Libraries <span>5 Libraries</span></div>
+                <div class="lib-grid">
+
+                    <div class="lib-card c-blue">
+                        <div class="card-top"><span class="card-name">Chart.js</span><span class="card-ver">v4.4.3</span></div>
+                        <div class="card-desc">Easiest chart library. 8 chart types, responsive, animated. Canvas-based. 5 min to first chart. Huge community, plugins for everything.</div>
+                        <div class="card-tags"><span class="tag hot">🔥 Easiest Charts</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://chartjs.org" target="_blank">Website</a><a class="card-link" href="https://chartjs.org/docs" target="_blank">Docs</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-purple">
+                        <div class="card-top"><span class="card-name">ApexCharts</span><span class="card-ver">v3.49.0</span></div>
+                        <div class="card-desc">Interactive, modern SVG charts. Better looking than Chart.js. Real-time updates, zoom, pan, brush. Great for dashboards.</div>
+                        <div class="card-tags"><span class="tag hot">Best Looking</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://apexcharts.com" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdn.jsdelivr.net/npm/apexcharts"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-green">
+                        <div class="card-top"><span class="card-name">D3.js</span><span class="card-ver">v7.9.0</span></div>
+                        <div class="card-desc">Most powerful data visualization library. Total control over every pixel. SVG-based. Steeper learning curve but limitless possibilities.</div>
+                        <div class="card-tags"><span class="tag hot">Most Powerful</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://d3js.org" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                    <div class="lib-card c-amber">
+                        <div class="card-top"><span class="card-name">Highcharts</span><span class="card-ver">v11.x</span></div>
+                        <div class="card-desc">Enterprise-grade charts. 40+ chart types, accessibility, export. Free for non-commercial. Standard in corporate dashboards.</div>
+                        <div class="card-tags"><span class="tag legacy">Enterprise</span><span class="tag vanilla">Vanilla JS</span></div>
+                        <div class="card-links"><a class="card-link" href="https://highcharts.com" target="_blank">Website</a></div>
+                        <div class="cdn-snip"><button class="copy-btn" onclick="copySnip(this)">Copy</button>&lt;<span style="color:#569cd6">script</span> <span style="color:#9cdcfe">src</span>=<span style="color:#ce9178">"https://code.highcharts.com/highcharts.js"</span>&gt;&lt;/
+                            <span
+                                style="color:#569cd6">script</span>&gt;</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== FULL TABLE SECTION ===================== -->
+        <div id="fulllist" class="section">
+            <div class="sec-title"><span class="dot" style="background:#6b7280"></span>Complete Library Reference Table</div>
+            <div class="sec-sub">All 70+ libraries at a glance — sortable.</div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:var(--accent)"></div> JS Animation</div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:var(--accent3)"></div> CSS Framework</div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:var(--accent4)"></div> jQuery Plugin</div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:var(--accent2)"></div> UI / Utility</div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:var(--accent5)"></div> Charts</div>
+            </div>
+
+            <div style="overflow-x:auto; border-radius: 10px; border: 1px solid var(--border);">
+                <table class="full-table">
+                    <thead>
+                        <tr>
+                            <th>Library</th>
+                            <th>Category</th>
+                            <th>Version</th>
+                            <th>jQuery</th>
+                            <th>Vanilla</th>
+                            <th>CDN Available</th>
+                            <th>Link</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fullTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===================== GUIDE SECTION ===================== -->
+        <div id="guide" class="section">
+            <div class="sec-title"><span class="dot" style="background:var(--accent3)"></span>Use-Case Guide</div>
+            <div class="sec-sub">What to use for what — quick decision guide.</div>
+
+            <div class="usecase-grid">
+                <div class="usecase-card">
+                    <h4>🎬 "I want animations on my site"</h4>
+                    <ul>
+                        <li>Simple: Animate.css + AOS.js</li>
+                        <li>Professional: GSAP + ScrollTrigger</li>
+                        <li>Lightweight: Anime.js</li>
+                        <li>jQuery: Velocity.js</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>📜 "Animate when user scrolls"</h4>
+                    <ul>
+                        <li>Easiest: AOS (data attributes only)</li>
+                        <li>More control: ScrollReveal</li>
+                        <li>With CSS: WOW.js + Animate.css</li>
+                        <li>Pro: GSAP ScrollTrigger</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>🔤 "Animate text"</h4>
+                    <ul>
+                        <li>Typewriter: Typed.js</li>
+                        <li>Per-character: Splitting.js + GSAP</li>
+                        <li>Counting numbers: CountUp.js</li>
+                        <li>jQuery letters: Textillate.js</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>🖱 "Hover effects"</h4>
+                    <ul>
+                        <li>CSS only: Hover.css</li>
+                        <li>3D tilt cards: Tilt.js (jQuery)</li>
+                        <li>Micro-interactions: Micron.js</li>
+                        <li>Magic effects: Magic.css</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>⚡ "I use jQuery, what works?"</h4>
+                    <ul>
+                        <li>Animation: Velocity.js, Animate.css</li>
+                        <li>Slider: Slick, Owl Carousel</li>
+                        <li>Lightbox: Fancybox, Magnific</li>
+                        <li>UI: Select2, Toastr, DataTables</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>🌟 "Cool background effects"</h4>
+                    <ul>
+                        <li>Particles: tsParticles (modern)</li>
+                        <li>Classic: Particles.js</li>
+                        <li>3D: Three.js</li>
+                        <li>Parallax: Rellax.js</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>🎠 "Image/content slider"</h4>
+                    <ul>
+                        <li>Modern + mobile: Swiper.js</li>
+                        <li>jQuery classic: Slick Carousel</li>
+                        <li>Touch + responsive: Owl Carousel</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>📊 "Show data charts"</h4>
+                    <ul>
+                        <li>Easiest start: Chart.js</li>
+                        <li>Best looking: ApexCharts</li>
+                        <li>Most powerful: D3.js</li>
+                        <li>Enterprise: Highcharts</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>🏗 "Build a whole website"</h4>
+                    <ul>
+                        <li>Quickest: Bootstrap 5</li>
+                        <li>Modern utility: Tailwind CSS</li>
+                        <li>No JS: Bulma</li>
+                        <li>Full + jQuery: Materialize CSS</li>
+                    </ul>
+                </div>
+                <div class="usecase-card">
+                    <h4>🎉 "Fun/special effects"</h4>
+                    <ul>
+                        <li>Confetti: canvas-confetti</li>
+                        <li>Shake: CSShake</li>
+                        <li>Glitch: Glitch.css</li>
+                        <li>Puff/vanish: Magic.css</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <div class="sec-title" style="font-size: 15px; margin-bottom: 12px;">⚖ Quick Comparison: Top 4 Animation Libraries</div>
+                <div style="overflow-x:auto; border-radius: 10px; border: 1px solid var(--border);">
+                    <table class="comp-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>GSAP</th>
+                                <th>Anime.js</th>
+                                <th>AOS</th>
+                                <th>Velocity.js</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Works with jQuery</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="yes">✓ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>CSS Properties</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="part">CSS only</td>
+                                <td class="yes">✓ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>SVG Animation</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="no">✗ No</td>
+                                <td class="part">Partial</td>
+                            </tr>
+                            <tr>
+                                <td>Scroll Triggers</td>
+                                <td class="yes">✓ Plugin</td>
+                                <td class="part">Manual</td>
+                                <td class="yes">✓ Built-in</td>
+                                <td class="no">✗ No</td>
+                            </tr>
+                            <tr>
+                                <td>Timeline/Sequence</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="no">✗ No</td>
+                                <td class="part">Partial</td>
+                            </tr>
+                            <tr>
+                                <td>Size (minified)</td>
+                                <td>~68kb</td>
+                                <td>~17kb</td>
+                                <td>~13kb</td>
+                                <td>~15kb</td>
+                            </tr>
+                            <tr>
+                                <td>Learning Curve</td>
+                                <td class="part">Medium</td>
+                                <td class="yes">Easy</td>
+                                <td class="yes">Very Easy</td>
+                                <td class="yes">Easy</td>
+                            </tr>
+                            <tr>
+                                <td>Free to Use</td>
+                                <td class="part">Mostly</td>
+                                <td class="yes">✓ MIT</td>
+                                <td class="yes">✓ MIT</td>
+                                <td class="yes">✓ MIT</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- end container -->
+
+    <script>
+        // TAB NAVIGATION
+        function show(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // COPY CDN SNIPPET
+        function copySnip(btn) {
+            const block = btn.parentElement;
+            const text = block.innerText.replace('Copy\n', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = '✓ Copied';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        }
+
+        // FULL TABLE DATA
+        const libs = [
+            // JS Animation
+            {
+                name: 'GSAP 3',
+                cat: 'JS Animation',
+                ver: 'v3.12',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://gsap.com'
+            }, {
+                name: 'Anime.js',
+                cat: 'JS Animation',
+                ver: 'v3.2.2',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://animejs.com'
+            }, {
+                name: 'Motion One',
+                cat: 'JS Animation',
+                ver: 'v10.x',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://motion.dev'
+            }, {
+                name: 'Velocity.js',
+                cat: 'JS Animation',
+                ver: 'v2.0',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'http://velocityjs.org'
+            }, {
+                name: 'AOS',
+                cat: 'Scroll Animation',
+                ver: 'v2.3.4',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://michalsnik.github.io/aos/'
+            }, {
+                name: 'ScrollReveal',
+                cat: 'Scroll Animation',
+                ver: 'v4.0',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://scrollrevealjs.org'
+            }, {
+                name: 'WOW.js',
+                cat: 'Scroll Animation',
+                ver: 'v1.3.0',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://wowjs.uk'
+            }, {
+                name: 'GSAP ScrollTrigger',
+                cat: 'Scroll Animation',
+                ver: 'Plugin',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://gsap.com/docs/v3/Plugins/ScrollTrigger/'
+            }, {
+                name: 'Rellax.js',
+                cat: 'Scroll / Parallax',
+                ver: 'v1.12',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://dixonandmoe.com/rellax/'
+            }, {
+                name: 'Sal.js',
+                cat: 'Scroll Animation',
+                ver: 'v0.8.5',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://mciastek.github.io/sal/'
+            }, {
+                name: 'Hover.css',
+                cat: 'CSS Hover FX',
+                ver: 'v2.3.2',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://ianlunn.github.io/Hover/'
+            }, {
+                name: 'Tilt.js',
+                cat: 'Hover Effect',
+                ver: 'v1.2.1',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://gijsroge.github.io/tilt.js/'
+            }, {
+                name: 'Magic Animations',
+                cat: 'CSS Animations',
+                ver: 'v1.0',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://www.minimamente.com/project/magic/'
+            }, {
+                name: 'Micron.js',
+                cat: 'Micro Interactions',
+                ver: 'v0.6',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://webkul.github.io/micron/'
+            }, {
+                name: 'Typed.js',
+                cat: 'Text Animation',
+                ver: 'v2.1.0',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://mattboldt.com/demos/typed-js/'
+            }, {
+                name: 'Splitting.js',
+                cat: 'Text Animation',
+                ver: 'v1.0',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://splitting.js.org'
+            }, {
+                name: 'CountUp.js',
+                cat: 'Text Animation',
+                ver: 'v2.8',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://inorganik.github.io/countUp.js/'
+            }, {
+                name: 'Textillate.js',
+                cat: 'Text Animation',
+                ver: 'v0.4.0',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'http://textillate.js.org'
+            }, {
+                name: 'tsParticles',
+                cat: 'Particles / FX',
+                ver: 'v2.x',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://particles.js.org'
+            }, {
+                name: 'Particles.js',
+                cat: 'Particles / FX',
+                ver: 'v2.0.0',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://vincentgarreau.com/particles.js/'
+            }, {
+                name: 'Canvas Confetti',
+                cat: 'Particles / FX',
+                ver: 'v1.9',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://catdad.github.io/canvas-confetti/'
+            }, {
+                name: 'Three.js',
+                cat: '3D / WebGL',
+                ver: 'r165',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://threejs.org'
+            }, {
+                name: 'NProgress',
+                cat: 'Loader',
+                ver: 'v0.2.0',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://ricostacruz.com/nprogress/'
+            }, {
+                name: 'Progressbar.js',
+                cat: 'Loader',
+                ver: 'v1.1.0',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://kimmobrunfeldt.github.io/progressbar.js/'
+            },
+            // CSS
+            {
+                name: 'Bootstrap 5',
+                cat: 'CSS Framework',
+                ver: 'v5.3.3',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://getbootstrap.com'
+            }, {
+                name: 'Tailwind CSS',
+                cat: 'CSS Framework',
+                ver: 'v3.4',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://tailwindcss.com'
+            }, {
+                name: 'Bulma',
+                cat: 'CSS Framework',
+                ver: 'v1.0.2',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://bulma.io'
+            }, {
+                name: 'Foundation',
+                cat: 'CSS Framework',
+                ver: 'v6.7.5',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://get.foundation'
+            }, {
+                name: 'UIkit',
+                cat: 'CSS Framework',
+                ver: 'v3.21',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://getuikit.com'
+            }, {
+                name: 'Materialize CSS',
+                cat: 'CSS Framework',
+                ver: 'v1.0.0',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://materializecss.com'
+            }, {
+                name: 'Animate.css',
+                cat: 'CSS Animations',
+                ver: 'v4.1.1',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://animate.style'
+            }, {
+                name: 'CSShake',
+                cat: 'CSS Animations',
+                ver: 'v1.7.0',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://elrumordelaluz.github.io/csshake/'
+            }, {
+                name: 'Hamburgers',
+                cat: 'CSS Animations',
+                ver: 'v1.2.1',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://jonsuh.com/hamburgers/'
+            }, {
+                name: 'Loaders.css',
+                cat: 'CSS Animations',
+                ver: 'v0.1.2',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://connoratherton.com/loaders'
+            },
+            // jQuery Plugins
+            {
+                name: 'jQuery',
+                cat: 'Core Library',
+                ver: 'v3.7.1',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://jquery.com'
+            }, {
+                name: 'Slick Carousel',
+                cat: 'jQuery Slider',
+                ver: 'v1.8.1',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://kenwheeler.github.io/slick/'
+            }, {
+                name: 'Owl Carousel 2',
+                cat: 'jQuery Slider',
+                ver: 'v2.3.4',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://owlcarousel2.github.io/OwlCarousel2/'
+            }, {
+                name: 'Swiper.js',
+                cat: 'Slider',
+                ver: 'v11.x',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://swiperjs.com'
+            }, {
+                name: 'Fancybox',
+                cat: 'Lightbox',
+                ver: 'v3.5.7',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://fancyapps.com/fancybox/'
+            }, {
+                name: 'Magnific Popup',
+                cat: 'Lightbox',
+                ver: 'v1.1.0',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://dimsemenov.com/plugins/magnific-popup/'
+            }, {
+                name: 'Select2',
+                cat: 'Form Enhancement',
+                ver: 'v4.1.0',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://select2.org'
+            }, {
+                name: 'jQuery UI Datepicker',
+                cat: 'Form Enhancement',
+                ver: 'v1.13.2',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://jqueryui.com/datepicker/'
+            }, {
+                name: 'SweetAlert2',
+                cat: 'Notifications',
+                ver: 'v11.x',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://sweetalert2.github.io'
+            }, {
+                name: 'Toastr.js',
+                cat: 'Notifications',
+                ver: 'v2.1.4',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://codeseven.github.io/toastr/demo.html'
+            },
+            // UI
+            {
+                name: 'Bootstrap Icons',
+                cat: 'Icons',
+                ver: 'v1.11.3',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://icons.getbootstrap.com'
+            }, {
+                name: 'Font Awesome',
+                cat: 'Icons',
+                ver: 'v6.5.2',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://fontawesome.com/icons'
+            }, {
+                name: 'Tippy.js',
+                cat: 'Tooltip',
+                ver: 'v6.3',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://atomiks.github.io/tippyjs/'
+            }, {
+                name: 'Sortable.js',
+                cat: 'Drag & Drop',
+                ver: 'v1.15.2',
+                jq: true,
+                vn: true,
+                cdn: true,
+                url: 'https://sortablejs.github.io/Sortable/'
+            }, {
+                name: 'DataTables',
+                cat: 'Table Enhancement',
+                ver: 'v2.0.7',
+                jq: true,
+                vn: false,
+                cdn: true,
+                url: 'https://datatables.net'
+            },
+            // Utility
+            {
+                name: 'Lodash',
+                cat: 'JS Utility',
+                ver: 'v4.17.21',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://lodash.com/docs'
+            }, {
+                name: 'Day.js',
+                cat: 'Date/Time',
+                ver: 'v1.11.10',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://day.js.org'
+            }, {
+                name: 'Axios',
+                cat: 'HTTP Client',
+                ver: 'v1.7.2',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://axios-http.com'
+            },
+            // Charts
+            {
+                name: 'Chart.js',
+                cat: 'Charts',
+                ver: 'v4.4.3',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://chartjs.org'
+            }, {
+                name: 'ApexCharts',
+                cat: 'Charts',
+                ver: 'v3.49.0',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://apexcharts.com'
+            }, {
+                name: 'D3.js',
+                cat: 'Data Viz',
+                ver: 'v7.9.0',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://d3js.org'
+            }, {
+                name: 'Highcharts',
+                cat: 'Charts',
+                ver: 'v11.x',
+                jq: false,
+                vn: true,
+                cdn: true,
+                url: 'https://highcharts.com'
+            },
+        ];
+
+        // Build full table
+        const tbody = document.getElementById('fullTableBody');
+        libs.forEach(l => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+    <td class="tname">${l.name}</td>
+    <td class="tcat">${l.cat}</td>
+    <td class="tver">${l.ver}</td>
+    <td class="${l.jq ? 'yes' : 'no'}">${l.jq ? '✓' : '—'}</td>
+    <td class="${l.vn ? 'yes' : 'no'}">${l.vn ? '✓' : '—'}</td>
+    <td class="${l.cdn ? 'yes' : 'no'}">${l.cdn ? '✓' : '—'}</td>
+    <td><a class="tlink" href="${l.url}" target="_blank">Visit →</a></td>
+  `;
+            tbody.appendChild(tr);
+        });
+    </script>
+</body>
+
+</html>
